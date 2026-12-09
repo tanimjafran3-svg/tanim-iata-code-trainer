@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Practice Airport and Airline IATA codes with Tanim's offline trainer.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Tanim's Website | IATA Code Trainer</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--teal:#0e8b83;--bg:#f3f6fa;--card:#fff;--ink:#172536;--muted:#66768a;--line:#dce4ed;--green:#16834b;--red:#c43e45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(130deg,#10243a,#174c70);color:white;padding:27px 18px 23px;text-align:center}header .app-logo{width:76px;height:76px;object-fit:cover;border-radius:22px;border:3px solid #ffffffb8;box-shadow:0 6px 18px #0004} header .plane{font-size:27px}h1{font-size:clamp(22px,5vw,32px);margin:6px 0 4px}header p{margin:0;color:#d5e6f4;font-size:14px}
+main{max-width:900px;margin:18px auto;padding:0 13px 40px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.tab{border:1px solid var(--line);background:#fff;color:var(--navy);padding:11px 15px;border-radius:12px;font-weight:700;white-space:nowrap;cursor:pointer}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 4px 16px #1725360a}
+h2{font-size:19px;margin:0 0 13px}.hint{font-size:13px;color:var(--muted);line-height:1.5}label{display:block;font-size:13px;font-weight:700;color:#46566a;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd6e2;border-radius:10px;font:inherit;background:white;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}
+.grid{display:grid;grid-template-columns:1fr 130px;gap:10px}.btn{border:0;border-radius:11px;padding:12px 15px;font-weight:750;cursor:pointer;font:inherit}.primary{background:var(--blue);color:white}.dark{background:var(--navy);color:white}.light{background:#eaf1f7;color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions .btn{flex:1}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f5f8fb;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.list{display:grid;gap:8px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:10px 12px;border-radius:11px}.item strong{display:block}.code{font-weight:800;letter-spacing:1px;color:var(--blue)}.item button{border:0;background:#eef3f8;padding:7px 9px;border-radius:8px;cursor:pointer}
+.question{display:flex;align-items:center;gap:12px;border-bottom:1px solid #edf1f5;padding:11px 0}.question:last-child{border:0}.qnum{color:#8795a5;width:25px;font-size:13px}.qcity{flex:1;font-weight:700}.qinput{width:112px;text-transform:uppercase;text-align:center;font-weight:800;letter-spacing:1px;padding:10px}
+.result{padding:12px;border-radius:12px;margin:8px 0}.correct{background:#eaf7ef;border:1px solid #bfe5cc}.wrong{background:#fff0f0;border:1px solid #f0c4c6}.resultline{display:flex;justify-content:space-between;gap:10px;align-items:center}.good{color:var(--green);font-weight:800}.bad{color:var(--red);font-weight:800}.progress{height:9px;background:#e6edf3;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--green)}.empty{text-align:center;color:var(--muted);padding:22px 8px}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 105px}.card{padding:14px}.tab{padding:10px 12px}.stat b{font-size:20px}.question{gap:7px}.qinput{width:90px}}
+</style>
+</head>
+<body>
+<header><img class="app-logo" src="icons/icon-192.png" alt="Tanim app logo"><h1>Tanim's Website</h1><p>Airport & Airline IATA Code Trainer · Learn • Practice • Test</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="exam">📝 Exam Mode</button>
+<button class="tab" data-tab="manage">➕ Manage Codes</button>
+<button class="tab" data-tab="backup">💾 Backup & Data</button>
+</div>
+
+<section id="exam" class="panel active">
+<div class="card">
+<h2>Choose your exam</h2>
+<p class="hint">Select Airport or Airline code exam. Your saved names will appear randomly; enter the correct IATA code.</p>
+<label for="examType">Exam type</label>
+<select id="examType"><option value="airport">Airport IATA Code Exam</option><option value="airline">Airline IATA Code Exam</option></select>
+<div class="statrow">
+<div class="stat"><b id="totalCount">0</b><span>Saved entries</span></div>
+<div class="stat"><b id="lastScore">—</b><span>Last score</span></div>
+<div class="stat"><b id="bestScore">—</b><span>Best score</span></div>
+</div>
+<label for="examCount">Number of questions</label>
+<select id="examCount"><option value="all">All saved entries</option><option value="10">10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option><option value="50">50 questions</option></select>
+<div class="actions"><button class="btn primary" id="startExam">Start Exam</button></div>
+</div>
+<div class="card hidden" id="examCard"><div class="resultline"><h2 style="margin:0">Your Exam</h2><span class="hint" id="examProgress"></span></div><div id="questions"></div><div class="actions"><button class="btn dark" id="submitExam">Submit Answers</button></div><p class="hint">Codes are checked without case sensitivity. Blank answers are counted as incorrect.</p></div>
+<div class="card hidden" id="resultsCard"><h2>Exam Result</h2><div class="statrow"><div class="stat"><b id="score">0/0</b><span>Score</span></div><div class="stat"><b id="percentage">0%</b><span>Percentage</span></div><div class="stat"><b id="mistakes">0</b><span>Incorrect / blank</span></div></div><div class="progress"><div id="scoreBar" style="width:0%"></div></div><div id="review"></div><div class="actions"><button class="btn primary" id="retry">Take Another Test</button></div></div>
+</section>
+
+<section id="manage" class="panel">
+<div class="card">
+<h2>Add / edit codes</h2>
+<label for="manageType">Data type</label><select id="manageType"><option value="airport">Airport IATA Code</option><option value="airline">Airline IATA Code</option></select>
+<div class="grid"><div><label id="nameLabel" for="entryName">City / Airport name</label><input id="entryName" placeholder="e.g. Riyadh Airlines" autocomplete="off" autocapitalize="words"></div><div><label id="codeLabel" for="entryCode">IATA code (3 letters)</label><input id="entryCode" maxlength="3" placeholder="JED" autocomplete="off" autocapitalize="characters"></div></div>
+<div class="actions"><button class="btn primary" id="saveEntry">Save Airport</button><button class="btn light" id="clearForm">Clear</button></div>
+<p class="hint">Name: first letter of each word becomes capital. Code: automatically uppercase. Press Enter in the code box to save. No success popup will appear.</p>
+</div>
+<div class="card">
+<h2>Bulk add</h2><p class="hint">One entry per line: <b>Name - CODE</b>. Airport code is 3 letters; airline code is 2 letters.</p><textarea id="bulk" rows="5" placeholder="Dhaka - DAC&#10;Jeddah - JED"></textarea><div class="actions"><button class="btn primary" id="bulkSave">Save All Lines</button></div>
+</div>
+<div class="card"><div class="resultline"><h2 style="margin:0" id="listTitle">Saved airports</h2><span class="hint" id="listCount">0 entries</span></div><div style="margin:12px 0"><input id="search" placeholder="Search name or code..."></div><div id="entryList" class="list"></div></div>
+</section>
+
+<section id="backup" class="panel">
+<div class="card"><h2>Keep your data safe</h2><p class="hint">Airport and airline lists are stored in this browser on this device. Export a backup regularly. Import accepts this website's backup format and the original airport backup JSON.</p><div class="actions"><button class="btn primary" id="exportData">Export backup</button><button class="btn light" id="importButton">Import backup</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div></div>
+<div class="card"><h2>Reset data</h2><p class="hint">This removes all saved airports and airlines from this browser. Export a backup first.</p><button class="btn danger" id="deleteAll">Delete all data</button></div>
+</section>
+<footer>Tanim's Website · Personal IATA Code Practice</footer>
+</main>
+<script>
+
+const SEED_AIRPORTS=[{"id":"5c9bbc30-fcd5-4789-998c-e91e0e62e432","city":"Dhaka","code":"DAC"},{"id":"42ebb5d7-7a05-43bf-9b02-def9ca1c5522","city":"Chattogram","code":"CGP"},{"id":"902e12f6-a4ae-4acd-978a-ed3fe45aef4b","city":"Sylhet","code":"ZYL"},{"id":"1bccce41-850f-4229-b13a-918899797c04","city":"Cox Bazer","code":"CXB"},{"id":"66abb258-b3ad-4c45-a8c4-da29732fcdaa","city":"Jeddah","code":"JED"},{"id":"f17359ad-2241-4dff-9d15-bbcbcc1a16ba","city":"Riyad","code":"RUH"},{"id":"cf7a359a-c7c6-4c2b-a58a-ad70b7764b31","city":"Madinah","code":"MED"},{"id":"7ba04529-3386-4858-aeb9-d9b0d8779950","city":"Dammam","code":"DMM"},{"id":"1c5f4b7d-9f62-4d44-b652-07c411e90a70","city":"Taif","code":"TIF"},{"id":"a7909208-c1b6-46d2-8bb1-50ba97f19fe1","city":"Abha","code":"AHB"},{"id":"303cca4d-fafd-4121-b476-091a5d2a51d4","city":"Tabuk","code":"TUU"},{"id":"30de6cb3-baf7-4b0f-8137-0836d49644ce","city":"Yanbu","code":"YNB"},{"id":"975e5745-1e50-48dc-af2e-41f12dc0acfd","city":"Jazan","code":"GIZ"},{"id":"8909ecf3-c1a2-40b8-99d3-a86e88b168fe","city":"Qassim\\Buraidah","code":"ELQ"},{"id":"a64cba2d-a891-4734-89e4-e2ef7b626d40","city":"Dubai","code":"DXB"},{"id":"24893328-5880-43dc-a7e2-41fd03254cda","city":"Abu Dhabi","code":"AUH"},{"id":"90223311-293e-4b30-a34a-42351326b847","city":"Sharjah","code":"SHJ"},{"id":"955dcaaf-1e93-418e-866a-f07595d37b48","city":"Al Ain","code":"AAN"},{"id":"09a928a5-14a1-48c4-a28d-d894ce9dca0a","city":"Doha","code":"DOH"},{"id":"7bb9532e-6dc6-4868-97d0-55f5ca02fc67","city":"Muscat","code":"MCT"},{"id":"552a4921-bd0b-40d9-9ca6-e61f5c7b618a","city":"Salalah","code":"SLL"},{"id":"ef47dcab-3886-4995-ac23-7e00f28d4300","city":"Kuwait","code":"KWI"},{"id":"309fdc27-7eb2-4567-8d06-686af12eb67d","city":"Baharain","code":"BAH"},{"id":"4281e5f9-53e1-4a3b-a470-897a03ab62d1","city":"Amman","code":"AMM"},{"id":"396083fd-3086-492c-9f08-e3947db3a9e6","city":"Aqaba","code":"AQJ"},{"id":"3e806ceb-35ff-4f64-8ad6-b5a134fd3549","city":"Beirut","code":"BEY"},{"id":"60120462-e180-47bb-a046-e271c2e4d95a","city":"Cairo","code":"CAI"},{"id":"08eed1c4-c4ac-416b-8904-22004ee44d6b","city":"Alexandria","code":"HBE"},{"id":"cca62384-6b5d-4db7-a8ff-3ed2c380bf34","city":"Istanbul","code":"IST"},{"id":"e68dad3c-5a73-4462-8f66-8333a80629fd","city":"Istanbul Sabiha","code":"SAW"},{"id":"2cbbbbb4-168e-48c6-8d5d-ece8e5f699ed","city":"Ankara","code":"ESB"},{"id":"46e8121b-1421-4fc7-97ae-53a010b0820f","city":"Baghdad","code":"BGW"},{"id":"95e27a10-5e0a-460d-9e56-11a7a0d4c586","city":"Erbil","code":"EBL"},{"id":"d87b374a-7d31-43e2-9245-c71fcc160499","city":"Sanaa","code":"SAH"},{"id":"2d0fc5cf-edb8-4861-9ef1-cbe435a3f410","city":"Aden","code":"ADE"},{"id":"82db92f9-6fe6-46e3-86b7-bad47129c97c","city":"Delhi","code":"DEL"},{"id":"5f10371b-084c-4706-a8d5-59929b3032fb","city":"Mumbai","code":"BOM"},{"id":"9669a37a-e46e-41f4-8b8d-4b1257296d3f","city":"Kolkata","code":"CCU"},{"id":"be9394be-6175-4ef6-b6dc-f5194cd3227f","city":"Chennai","code":"MAA"},{"id":"35d9ccaf-e37d-4002-bdcd-28e59caa3c15","city":"Bengaluru","code":"BLR"},{"id":"780601ae-95d6-4ea7-84a0-5795e859f3d0","city":"Hyderabad","code":"HYD"},{"id":"ee1293d3-d144-4e11-b63e-16355a349434","city":"Ahmedabad","code":"AMD"},{"id":"ff33eef8-afec-4664-a961-65e57badf082","city":"Pune","code":"PNQ"},{"id":"b7196f41-d9f7-40a6-b51a-6ef3d7a9458a","city":"Goa","code":"GOX"},{"id":"e9f34af5-3fdc-4ab6-9c3c-fc436ff106f8","city":"Lucknow","code":"LKO"},{"id":"668a25ad-7805-4447-8094-19bc030c69be","city":"Karachi","code":"KHI"},{"id":"01959efb-f166-4303-9254-0a71d4f78f36","city":"Lahore","code":"LHE"},{"id":"72086f88-9cab-41c3-ae3d-dbab8b1e968e","city":"Islamabad","code":"ISB"},{"id":"62ff5124-cbcb-437b-b979-666048095c97","city":"Multan","code":"MUX"},{"id":"97943634-fb25-4072-b8ad-c1e10c3f82bb","city":"Sialkot","code":"SKT"},{"id":"592f864d-fce5-40b1-aa4f-72e9983b30b4","city":"Kathmandu","code":"KTM"},{"id":"a11f36de-540f-4cb5-a24b-3ff38838a9c0","city":"Colombo","code":"CMB"},{"id":"23fde123-6a10-4669-9f89-4eeb1bcd3a70","city":"Jaffna","code":"JAF"},{"id":"6a97689e-b211-4d51-b9f9-3f01a7efa87c","city":"Male","code":"MLE"},{"id":"62d58683-a12b-4ac1-9444-25ae40479132","city":"Gan Island","code":"GAN"},{"id":"916bb9eb-e630-448b-90bf-b020fad559a3","city":"Paro","code":"PBH"},{"id":"2bb39464-0c79-461f-b226-8cee282aa04c","city":"Kabul","code":"KBL"},{"id":"b4361113-3635-420f-a405-af80fd9875e7","city":"kuala Lumpur","code":"KUL"},{"id":"e44a00c5-27d0-420b-aa10-7a80d70fdfa7","city":"Singapore","code":"SIN"},{"id":"b47b911a-9293-4c60-b2cc-71129caba698","city":"Bangkok","code":"BKK"},{"id":"9124348e-0a79-4764-b482-64cf0f31a378","city":"Bangkok Don Mueang","code":"DMK"},{"id":"38770665-ebb6-4265-abb4-c8e9993bed41","city":"Jakarta","code":"CGK"},{"id":"551f454c-3162-48a8-a5e9-26782353e766","city":"Bali/Denpasar","code":"DPS"},{"id":"4aa0445b-2420-43af-aa65-9c2e5d65593f","city":"Surabaya","code":"SUB"},{"id":"52407adc-4636-4250-a044-b301e0a8d3e6","city":"Medan","code":"KNO"},{"id":"30109db5-1d96-49cf-b4b7-cb65e11e1816","city":"Manila","code":"MNL"},{"id":"0dcd4c2d-d435-4feb-b995-0485065ca63c","city":"Yangon","code":"RGN"},{"id":"ea5d51ab-e312-48d2-b299-0ae8a8691910","city":"Hong-Kong","code":"HKG"},{"id":"d06cb37b-2abe-4af5-880e-bfc433203a86","city":"Beijing Capital","code":"PEK"},{"id":"e1c168d7-83e9-4eda-aa34-f562d45a91b0","city":"Beijing Daxing","code":"PKX"}];
+const $=id=>document.getElementById(id);
+const els={examType:$('examType'),examCount:$('examCount'),totalCount:$('totalCount'),lastScore:$('lastScore'),bestScore:$('bestScore'),startExam:$('startExam'),examCard:$('examCard'),resultsCard:$('resultsCard'),examProgress:$('examProgress'),questions:$('questions'),submitExam:$('submitExam'),score:$('score'),percentage:$('percentage'),mistakes:$('mistakes'),scoreBar:$('scoreBar'),review:$('review'),retry:$('retry'),manageType:$('manageType'),nameLabel:$('nameLabel'),codeLabel:$('codeLabel'),entryName:$('entryName'),entryCode:$('entryCode'),saveEntry:$('saveEntry'),clearForm:$('clearForm'),bulk:$('bulk'),bulkSave:$('bulkSave'),listTitle:$('listTitle'),listCount:$('listCount'),search:$('search'),entryList:$('entryList'),exportData:$('exportData'),importButton:$('importButton'),importFile:$('importFile'),deleteAll:$('deleteAll')};
+const AIRPORT_KEY='tanimJafranAirportTrainer_v1',AIRLINE_KEY='tanimJafranAirlineTrainer_v1';
+function uid(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random())}
+function norm(v){return String(v??'').trim().toUpperCase()}
+function titleCase(v){return String(v||'').toLowerCase().replace(/(^|[\s\-’'])\p{L}/gu,m=>m.toUpperCase())}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function load(key){try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a:[]}catch{return []}}
+let airports=load(AIRPORT_KEY),airlines=load(AIRLINE_KEY),editingId=null,exam=[],examSubmitted=false;
+function listFor(type){return type==='airport'?airports:airlines}
+function len(type){return type==='airport'?3:2}
+function validCode(type,code){return new RegExp('^[A-Z0-9]{'+len(type)+'}$').test(norm(code))}
+function persist(type){localStorage.setItem(type==='airport'?AIRPORT_KEY:AIRLINE_KEY,JSON.stringify(listFor(type)));render()}
+function seedAirports(){let changed=false;for(const a of SEED_AIRPORTS){if(!airports.some(x=>norm(x.city||x.name)===norm(a.city)&&norm(x.code)===norm(a.code))){airports.push({id:a.id||uid(),city:titleCase(a.city),code:norm(a.code)});changed=true}}if(changed)localStorage.setItem(AIRPORT_KEY,JSON.stringify(airports))}
+function tab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+function clearForm(){editingId=null;els.entryName.value='';els.entryCode.value='';updateTypeUI()}
+function updateTypeUI(){const type=els.manageType.value;els.nameLabel.textContent=type==='airport'?'City / Airport name':'Airline name';els.codeLabel.textContent='IATA code ('+len(type)+' letters)';els.entryCode.maxLength=len(type);els.entryCode.placeholder=type==='airport'?'JED':'SV';els.saveEntry.textContent=(editingId?'Update ':'Save ')+(type==='airport'?'Airport':'Airline');render()}
+function render(){
+ const type=els.manageType.value,list=listFor(type),q=norm(els.search.value),examType=els.examType.value,exlist=listFor(examType);
+ els.totalCount.textContent=exlist.length;
+ els.lastScore.textContent=localStorage.getItem('tanimJafran_'+examType+'_last')||'—';
+ els.bestScore.textContent=localStorage.getItem('tanimJafran_'+examType+'_best')||'—';
+ els.listCount.textContent=list.length+' entries';els.listTitle.textContent=type==='airport'?'Saved airports':'Saved airlines';
+ const filtered=list.filter(a=>norm(a.name||a.city).includes(q)||norm(a.code).includes(q));
+ els.entryList.innerHTML=filtered.length?filtered.map(a=>`<div class="item"><div><strong>${esc(a.name||a.city)}</strong><small class="code">${esc(a.code)}</small></div><div><button type="button" data-edit="${esc(a.id)}">Edit</button> <button type="button" data-delete="${esc(a.id)}">Delete</button></div></div>`).join(''):'<div class="empty">No entries found. Add one above.</div>';
+}
+els.entryList.addEventListener('click',e=>{const eb=e.target.closest('[data-edit]'),db=e.target.closest('[data-delete]');if(eb)editEntry(eb.dataset.edit);if(db)deleteEntry(db.dataset.delete)});
+function editEntry(id){const type=els.manageType.value,a=listFor(type).find(x=>String(x.id)===String(id));if(!a)return;editingId=id;els.entryName.value=a.name||a.city;els.entryCode.value=a.code;updateTypeUI();tab('manage');window.scrollTo({top:0,behavior:'smooth'})}
+function deleteEntry(id){const type=els.manageType.value,list=listFor(type),a=list.find(x=>String(x.id)===String(id));if(!a||!confirm('Delete '+(a.name||a.city)+'?'))return;if(type==='airport')airports=airports.filter(x=>String(x.id)!==String(id));else airlines=airlines.filter(x=>String(x.id)!==String(id));persist(type)}
+function saveEntry(){
+ const type=els.manageType.value,name=titleCase(els.entryName.value),code=norm(els.entryCode.value),list=listFor(type);
+ if(!name){els.entryName.focus();return}
+ if(!validCode(type,code)){els.entryCode.setCustomValidity('Enter exactly '+len(type)+' uppercase letters.');els.entryCode.reportValidity();els.entryCode.setCustomValidity('');return}
+ if(list.some(a=>norm(a.name||a.city)===norm(name)&&String(a.id)!==String(editingId))){alert('This name is already saved. Please edit the existing entry.');return}
+ if(editingId){const a=list.find(x=>String(x.id)===String(editingId));if(a){if(type==='airport')a.city=name;else a.name=name;a.code=code}}
+ else list.push({id:uid(),...(type==='airport'?{city:name}:{name}),code});
+ persist(type);clearForm();els.entryName.focus();
+}
+els.saveEntry.addEventListener('click',saveEntry);
+els.clearForm.addEventListener('click',clearForm);
+els.manageType.addEventListener('change',()=>{editingId=null;els.entryName.value='';els.entryCode.value='';updateTypeUI()});
+els.entryName.addEventListener('input',()=>{});
+els.entryName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();els.entryCode.focus()}});
+els.entryCode.addEventListener('input',()=>{els.entryCode.value=norm(els.entryCode.value).replace(/[^A-Z0-9]/g,'').slice(0,len(els.manageType.value))});
+els.entryCode.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveEntry()}});
+els.search.addEventListener('input',render);
+els.bulkSave.addEventListener('click',()=>{const type=els.manageType.value,list=listFor(type);let added=0,skipped=0;for(const line of els.bulk.value.split(/\r?\n/)){if(!line.trim())continue;const m=line.match(/^\s*(.+?)\s*[-–—,]\s*([A-Za-z0-9]{2,3})\s*$/);if(!m||!validCode(type,m[2])||list.some(a=>norm(a.name||a.city)===norm(m[1]))){skipped++;continue}list.push({id:uid(),...(type==='airport'?{city:titleCase(m[1])}:{name:titleCase(m[1])}),code:norm(m[2])});added++}persist(type);els.bulk.value='';alert('Added '+added+' entries. Skipped '+skipped+' line(s).')});
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+els.startExam.addEventListener('click',()=>{const type=els.examType.value,list=listFor(type);if(!list.length){alert('Add some '+(type==='airport'?'airports':'airlines')+' first in Manage Codes.');tab('manage');els.manageType.value=type;updateTypeUI();return}const requested=els.examCount.value==='all'?list.length:Number(els.examCount.value),n=Math.min(requested,list.length);exam=shuffle(list).slice(0,n);examSubmitted=false;els.resultsCard.classList.add('hidden');els.examCard.classList.remove('hidden');els.examProgress.textContent=exam.length+' questions';els.questions.innerHTML=exam.map((a,i)=>`<div class="question"><span class="qnum">${i+1}.</span><span class="qcity">${esc(a.name||a.city)}</span><input class="qinput" maxlength="${len(type)}" data-index="${i}" placeholder="CODE" autocomplete="off" autocapitalize="characters"></div>`).join('');els.questions.querySelectorAll('.qinput').forEach(inp=>inp.addEventListener('input',()=>inp.value=norm(inp.value).replace(/[^A-Z0-9]/g,'').slice(0,len(type))));tab('exam');els.examCard.scrollIntoView({behavior:'smooth',block:'start'})});
+els.submitExam.addEventListener('click',()=>{if(examSubmitted||!exam.length)return;examSubmitted=true;const type=els.examType.value,inputs=[...els.questions.querySelectorAll('input')];let correct=0;const rows=exam.map((a,i)=>{const answer=norm(inputs[i].value),code=norm(a.code),ok=answer===code;if(ok)correct++;return {...a,answer,ok,code,name:a.name||a.city}});const total=exam.length,pct=Math.round(correct/total*100);els.score.textContent=correct+'/'+total;els.percentage.textContent=pct+'%';els.mistakes.textContent=total-correct;els.scoreBar.style.width=pct+'%';els.review.innerHTML=rows.map((r,i)=>`<div class="result ${r.ok?'correct':'wrong'}"><div class="resultline"><strong>${i+1}. ${esc(r.name)}</strong><span class="${r.ok?'good':'bad'}">${r.ok?'✓ Correct':'✗ Incorrect'}</span></div><div class="hint">Your answer: <b>${esc(r.answer||'Blank')}</b> · Correct code: <b>${esc(r.code)}</b></div></div>`).join('');const value=correct+'/'+total,key='tanimJafran_'+type;localStorage.setItem(key+'_last',value);const old=localStorage.getItem(key+'_best');let better=true;if(old){const [os,ot]=old.split('/').map(Number);better=ot>0&&correct/total>os/ot}if(better)localStorage.setItem(key+'_best',value);render();els.examCard.classList.add('hidden');els.resultsCard.classList.remove('hidden');els.resultsCard.scrollIntoView({behavior:'smooth',block:'start'})});
+els.retry.addEventListener('click',()=>{els.resultsCard.classList.add('hidden');els.examCard.classList.add('hidden');tab('exam');window.scrollTo({top:0,behavior:'smooth'})});
+els.examType.addEventListener('change',()=>{els.examCard.classList.add('hidden');els.resultsCard.classList.add('hidden');render()});
+els.exportData.addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:2,airports,airlines},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tanim-website-iata-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+els.importButton.addEventListener('click',()=>els.importFile.click());
+els.importFile.addEventListener('change',async()=>{const f=els.importFile.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),ap=Array.isArray(data)?data:data.airports,al=Array.isArray(data.airlines)?data.airlines:[];if(!Array.isArray(ap))throw Error('bad format');let ca=0,cl=0;for(const a of ap){const name=String(a.city||a.name||'').trim(),code=norm(a.code);if(name&&/^[A-Z0-9]{3}$/.test(code)&&!airports.some(x=>norm(x.city||x.name)===norm(name)&&norm(x.code)===code)){airports.push({id:uid(),city:titleCase(name),code});ca++}}for(const a of al){const name=String(a.name||a.airline||'').trim(),code=norm(a.code);if(name&&/^[A-Z0-9]{2}$/.test(code)&&!airlines.some(x=>norm(x.name)===norm(name)&&norm(x.code)===code)){airlines.push({id:uid(),name:titleCase(name),code});cl++}}localStorage.setItem(AIRPORT_KEY,JSON.stringify(airports));localStorage.setItem(AIRLINE_KEY,JSON.stringify(airlines));render();alert('Imported '+ca+' airports and '+cl+' airlines.')}catch(e){alert('Could not import this JSON backup.')}els.importFile.value=''});
+els.deleteAll.addEventListener('click',()=>{if(!confirm('Delete all airports and airlines from this browser?'))return;airports=[];airlines=[];localStorage.setItem(AIRPORT_KEY,'[]');localStorage.setItem(AIRLINE_KEY,'[]');['tanimJafran_airport_last','tanimJafran_airport_best','tanimJafran_airline_last','tanimJafran_airline_best'].forEach(k=>localStorage.removeItem(k));render()});
+seedAirports();updateTypeUI();render();
+
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{})); }</script>
+</body>
+</html>

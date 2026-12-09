@@ -1,0 +1,5 @@
+TANIM'S IATA CODE TRAINER — MOBILE INSTALL
+
+This is a PWA website package, not a signed APK. First upload the contents of this ZIP to an HTTPS host (GitHub Pages is a free option). Then open the hosted website in Android Chrome. Tap ⋮ > Install app (or Add to Home screen) and confirm.
+
+After the first successful load, the app shell can open offline. Your saved entries remain in that browser/device; use Backup & Data to export/import between devices.

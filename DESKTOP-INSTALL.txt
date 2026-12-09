@@ -1,0 +1,5 @@
+TANIM'S IATA CODE TRAINER — DESKTOP INSTALL
+
+This is a PWA website package, not a Windows .exe installer. First upload the contents of this ZIP to an HTTPS host (GitHub Pages is a free option). Then open the hosted URL in Microsoft Edge or Chrome on Windows. Use the browser's Install app button in the address bar, or menu > Apps > Install this site as an app.
+
+After the first successful load, the app shell can open offline. Your saved entries remain in that browser/device; use Backup & Data to export/import between devices.
